@@ -1,0 +1,240 @@
+{
+  "independent": [
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "updated_theta": [
+            0.1,
+            -0.95
+          ]
+        }
+      },
+      "id": "npo_zero_beta",
+      "input": {
+        "anchor_theta": [
+          2.0,
+          2.0
+        ],
+        "beta": 0.0,
+        "current_theta": [
+          0.0,
+          -1.0
+        ],
+        "gradient": [
+          1.0,
+          0.5
+        ],
+        "lr": 0.1,
+        "optimizer": "npo"
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "updated_theta": [
+            -0.25
+          ]
+        }
+      },
+      "id": "npo_single_dim_anchor_drift",
+      "input": {
+        "anchor_theta": [
+          0.5
+        ],
+        "beta": 1.0,
+        "current_theta": [
+          -0.5
+        ],
+        "gradient": [
+          0.0
+        ],
+        "lr": 0.25,
+        "optimizer": "npo"
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "invalid_optimizer_name",
+      "input": {
+        "anchor_theta": [
+          0.5
+        ],
+        "beta": 0.1,
+        "current_theta": [
+          0.5
+        ],
+        "gradient": [
+          0.1
+        ],
+        "lr": 0.1,
+        "optimizer": "adam"
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "negative_beta_error",
+      "input": {
+        "anchor_theta": [
+          1.0
+        ],
+        "beta": -0.5,
+        "current_theta": [
+          1.0
+        ],
+        "gradient": [
+          0.2
+        ],
+        "lr": 0.1,
+        "optimizer": "npo"
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "unexpected_extra_key",
+      "input": {
+        "anchor_theta": [
+          1.0
+        ],
+        "beta": 0.1,
+        "current_theta": [
+          1.0
+        ],
+        "gradient": [
+          0.2
+        ],
+        "lr": 0.1,
+        "optimizer": "baseline",
+        "seed": 42
+      }
+    }
+  ],
+  "initial": [
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "updated_theta": [
+            1.15,
+            1.8
+          ]
+        }
+      },
+      "id": "npo_basic",
+      "input": {
+        "anchor_theta": [
+          0.5,
+          1.0
+        ],
+        "beta": 0.2,
+        "current_theta": [
+          1.0,
+          2.0
+        ],
+        "gradient": [
+          0.4,
+          -0.2
+        ],
+        "lr": 0.5,
+        "optimizer": "npo"
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "updated_theta": [
+            1.2,
+            1.9
+          ]
+        }
+      },
+      "id": "baseline_basic",
+      "input": {
+        "anchor_theta": [
+          0.5,
+          1.0
+        ],
+        "beta": 0.2,
+        "current_theta": [
+          1.0,
+          2.0
+        ],
+        "gradient": [
+          0.4,
+          -0.2
+        ],
+        "lr": 0.5,
+        "optimizer": "baseline"
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "missing_key_beta",
+      "input": {
+        "anchor_theta": [
+          1.0
+        ],
+        "current_theta": [
+          1.0
+        ],
+        "gradient": [
+          0.1
+        ],
+        "lr": 0.1,
+        "optimizer": "npo"
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "non_positive_lr",
+      "input": {
+        "anchor_theta": [
+          1.0
+        ],
+        "beta": 0.1,
+        "current_theta": [
+          1.0
+        ],
+        "gradient": [
+          0.5
+        ],
+        "lr": 0.0,
+        "optimizer": "baseline"
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "mismatched_vector_lengths",
+      "input": {
+        "anchor_theta": [
+          1.0
+        ],
+        "beta": 0.1,
+        "current_theta": [
+          1.0,
+          2.0
+        ],
+        "gradient": [
+          0.1,
+          0.2
+        ],
+        "lr": 0.1,
+        "optimizer": "npo"
+      }
+    }
+  ]
+}
