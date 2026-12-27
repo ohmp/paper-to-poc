@@ -1,0 +1,161 @@
+{
+  "independent": [
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "base_reward": 0.3,
+          "final_reward": 0.2,
+          "gated": true
+        }
+      },
+      "id": "rev_success_nominal",
+      "input": {
+        "coverage_score": 0.5,
+        "evidence_score": 0.6,
+        "outcome_correct": true,
+        "step_count": 4,
+        "step_penalty": 0.025
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "base_reward": 0.0,
+          "final_reward": -0.1,
+          "gated": false
+        }
+      },
+      "id": "rev_boundary_zero_penalty",
+      "input": {
+        "coverage_score": 0.0,
+        "evidence_score": 0.0,
+        "outcome_correct": false,
+        "step_count": 1,
+        "step_penalty": 0.1
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "rev_err_invalid_step_count",
+      "input": {
+        "coverage_score": 0.5,
+        "evidence_score": 0.5,
+        "outcome_correct": true,
+        "step_count": 0,
+        "step_penalty": 0.1
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "rev_err_extra_key",
+      "input": {
+        "coverage_score": 0.5,
+        "evidence_score": 0.5,
+        "extra": "bonus",
+        "outcome_correct": true,
+        "step_count": 1,
+        "step_penalty": 0.1
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "rev_err_float_step_count",
+      "input": {
+        "coverage_score": 0.5,
+        "evidence_score": 0.5,
+        "outcome_correct": true,
+        "step_count": 1.5,
+        "step_penalty": 0.1
+      }
+    }
+  ],
+  "initial": [
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "base_reward": 0.72,
+          "final_reward": 0.62,
+          "gated": true
+        }
+      },
+      "id": "init_success_nominal",
+      "input": {
+        "coverage_score": 0.8,
+        "evidence_score": 0.9,
+        "outcome_correct": true,
+        "step_count": 2,
+        "step_penalty": 0.05
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "base_reward": 0.0,
+          "final_reward": -0.06,
+          "gated": false
+        }
+      },
+      "id": "init_gated_failure",
+      "input": {
+        "coverage_score": 0.95,
+        "evidence_score": 0.9,
+        "outcome_correct": false,
+        "step_count": 3,
+        "step_penalty": 0.02
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "base_reward": 1.0,
+          "final_reward": 1.0,
+          "gated": true
+        }
+      },
+      "id": "init_boundary_max",
+      "input": {
+        "coverage_score": 1.0,
+        "evidence_score": 1.0,
+        "outcome_correct": true,
+        "step_count": 1,
+        "step_penalty": 0.0
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "init_err_missing_key",
+      "input": {
+        "coverage_score": 0.5,
+        "evidence_score": 0.5,
+        "outcome_correct": true,
+        "step_count": 1
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "init_err_out_of_range",
+      "input": {
+        "coverage_score": 1.2,
+        "evidence_score": 0.8,
+        "outcome_correct": true,
+        "step_count": 1,
+        "step_penalty": 0.1
+      }
+    }
+  ]
+}
