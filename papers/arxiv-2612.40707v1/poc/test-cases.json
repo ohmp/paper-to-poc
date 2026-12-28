@@ -1,0 +1,237 @@
+{
+  "independent": [
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "eligible": true,
+          "skill_count": 4,
+          "skills": [
+            "alert",
+            "filter",
+            "log",
+            "scan"
+          ]
+        }
+      },
+      "id": "rev_pass_multi",
+      "input": {
+        "min_skills": 4,
+        "min_tasks": 3,
+        "tasks": [
+          {
+            "skills": [
+              "scan",
+              "log"
+            ],
+            "task_id": "a"
+          },
+          {
+            "skills": [
+              "filter"
+            ],
+            "task_id": "b"
+          },
+          {
+            "skills": [
+              "alert",
+              "log"
+            ],
+            "task_id": "c"
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "eligible": false,
+          "skill_count": 3,
+          "skills": [
+            "close",
+            "read",
+            "write"
+          ]
+        }
+      },
+      "id": "rev_fail_task_count",
+      "input": {
+        "min_skills": 2,
+        "min_tasks": 2,
+        "tasks": [
+          {
+            "skills": [
+              "read",
+              "write",
+              "close"
+            ],
+            "task_id": "x"
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "rev_err_empty_tasks",
+      "input": {
+        "min_skills": 1,
+        "min_tasks": 1,
+        "tasks": []
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "rev_err_empty_skill_str",
+      "input": {
+        "min_skills": 1,
+        "min_tasks": 1,
+        "tasks": [
+          {
+            "skills": [
+              "read",
+              ""
+            ],
+            "task_id": "t1"
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "rev_err_extra_key",
+      "input": {
+        "extra": true,
+        "min_skills": 1,
+        "min_tasks": 1,
+        "tasks": [
+          {
+            "skills": [
+              "read"
+            ],
+            "task_id": "t1"
+          }
+        ]
+      }
+    }
+  ],
+  "initial": [
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "eligible": true,
+          "skill_count": 3,
+          "skills": [
+            "grasp",
+            "move",
+            "turn"
+          ]
+        }
+      },
+      "id": "init_pass",
+      "input": {
+        "min_skills": 3,
+        "min_tasks": 2,
+        "tasks": [
+          {
+            "skills": [
+              "move",
+              "turn"
+            ],
+            "task_id": "nav"
+          },
+          {
+            "skills": [
+              "move",
+              "grasp"
+            ],
+            "task_id": "pick"
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "eligible": false,
+          "skill_count": 1,
+          "skills": [
+            "jump"
+          ]
+        }
+      },
+      "id": "init_fail_threshold",
+      "input": {
+        "min_skills": 2,
+        "min_tasks": 1,
+        "tasks": [
+          {
+            "skills": [
+              "jump"
+            ],
+            "task_id": "t1"
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "init_err_missing_key",
+      "input": {
+        "min_skills": 1,
+        "tasks": [
+          {
+            "skills": [
+              "jump"
+            ],
+            "task_id": "t1"
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "init_err_empty_skills",
+      "input": {
+        "min_skills": 1,
+        "min_tasks": 1,
+        "tasks": [
+          {
+            "skills": [],
+            "task_id": "t1"
+          }
+        ]
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "init_err_invalid_threshold",
+      "input": {
+        "min_skills": 0,
+        "min_tasks": 1,
+        "tasks": [
+          {
+            "skills": [
+              "run"
+            ],
+            "task_id": "t1"
+          }
+        ]
+      }
+    }
+  ]
+}
