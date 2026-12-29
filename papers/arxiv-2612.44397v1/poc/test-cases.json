@@ -1,0 +1,150 @@
+{
+  "independent": [
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "final_acc": 0.694,
+          "sft_acc": 0.55
+        }
+      },
+      "id": "rev_five_steps_moderate",
+      "input": {
+        "base_acc": 0.5,
+        "opd_rate": 0.4,
+        "sft_rate": 0.2,
+        "steps": 5
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "final_acc": 0.7516,
+          "sft_acc": 0.46
+        }
+      },
+      "id": "rev_ten_steps_high_opd",
+      "input": {
+        "base_acc": 0.1,
+        "opd_rate": 0.6,
+        "sft_rate": 0.8,
+        "steps": 10
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "final_acc": 0.0,
+          "sft_acc": 0.0
+        }
+      },
+      "id": "rev_zero_rates",
+      "input": {
+        "base_acc": 0.0,
+        "opd_rate": 0.0,
+        "sft_rate": 0.0,
+        "steps": 4
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "rev_err_unexpected_key",
+      "input": {
+        "base_acc": 0.5,
+        "extra": 1,
+        "opd_rate": 0.5,
+        "sft_rate": 0.5,
+        "steps": 3
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "rev_err_rate_out_of_bounds",
+      "input": {
+        "base_acc": 0.5,
+        "opd_rate": 0.5,
+        "sft_rate": 1.5,
+        "steps": 3
+      }
+    }
+  ],
+  "initial": [
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "final_acc": 0.625,
+          "sft_acc": 0.4
+        }
+      },
+      "id": "init_std_four_steps",
+      "input": {
+        "base_acc": 0.2,
+        "opd_rate": 0.5,
+        "sft_rate": 0.5,
+        "steps": 4
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "final_acc": 0.6667,
+          "sft_acc": 0.5
+        }
+      },
+      "id": "init_min_steps_three",
+      "input": {
+        "base_acc": 0.0,
+        "opd_rate": 0.5,
+        "sft_rate": 1.0,
+        "steps": 3
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "final_acc": 1.0,
+          "sft_acc": 1.0
+        }
+      },
+      "id": "init_perfect_base_acc",
+      "input": {
+        "base_acc": 1.0,
+        "opd_rate": 0.5,
+        "sft_rate": 0.5,
+        "steps": 5
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "init_err_steps_too_low",
+      "input": {
+        "base_acc": 0.5,
+        "opd_rate": 0.5,
+        "sft_rate": 0.5,
+        "steps": 2
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "init_err_missing_key",
+      "input": {
+        "base_acc": 0.5,
+        "sft_rate": 0.5,
+        "steps": 4
+      }
+    }
+  ]
+}

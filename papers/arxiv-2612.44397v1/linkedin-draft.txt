@@ -1,0 +1,19 @@
+Fully post-trained reasoning models can be converted into looped Transformers by executing their middle layers across three recurrent passes instead of training looped models from scratch.
+
+"ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models" — Yecheng Wu, Song Han and Han Cai.
+
+Existing looped approaches require training from scratch or base weights, while applying on-policy distillation directly to looped post-trained models fails to use recurrence.
+
+Supervised fine-tuning adapts shared core layers to process earlier passes, followed by on-policy distillation using the student model's own three-pass response trajectories.
+
+Reported by the authors (not independently reproduced):
+• The average gains over starting models across six evaluated models reach 13.4 percentage points on competition math and 19.3 points on code generation.
+• With supervised fine-tuning before on-policy distillation, looped models reached 73.96% accuracy on Qwen3-4B and 80.00% on Qwen3-8B across three competition math benchmarks.
+
+Architect's lens (hypothesis): Deploying recurrent core layers triples middle-layer evaluations per token, suggesting inference engines may face higher per-token latency despite maintaining parameter counts.
+Without supervised fine-tuning, direct on-policy distillation fails to leverage recurrent depth, causing accuracy to collapse when additional recurrent passes are executed.
+
+A bounded synthetic unit passed independent tests; this does not verify the paper's benchmark.
+
+Paper (arXiv submission: 2026-12-28): https://arxiv.org/abs/2612.44397v1
+Code linked in the paper: https://github.com/jet-ai-projects/ReDAPT
