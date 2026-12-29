@@ -1,0 +1,16 @@
+Instead of relying on single prompts to produce motion, teams can orchestrate unmodified image generators with an agentic controller that plans frame-level storyboards and repairs playback defects.
+
+"Can Image Models Animate on Cue? A Benchmark and Agentic Workflow for GIF Generation" — Maohua Li, Qirui Li, Peng Chen and collaborators.
+
+Unguided image models frequently misalign sprite sheet cell borders and struggle with loop continuity, even when individual frames exhibit high visual quality and cross-frame consistency.
+
+An agent writes structured storyboards separating invariant scenes from actions, an extractor slices sheets along detected cell joins, and an iterative review fixes crop, timing, or content bugs.
+
+Reported by the authors (not independently reproduced):
+• Across all ten evaluated image models, the GIFGen agentic workflow raised overall benchmark scores by an average of 8.1 points, and by 11.4 points for open-weight models.
+• On the benchmark evaluation, nine of the 11 proprietary image models scored above 80 on cross-frame consistency, but none exceeded 68.9 on loop continuity.
+
+Architect's lens (hypothesis): Will the operational latency and compute cost of invoking up to twenty multimodal reasoning calls per animation make agentic sprite-sheet generation impractical for real-time applications?
+Each animation task is capped at two rendered sheets and twenty agent calls, forcing the controller to output the latest candidate without full defect resolution if repair attempts exhaust the budget.
+
+Paper (arXiv submission: 2026-12-28): https://arxiv.org/abs/2612.44940v1
