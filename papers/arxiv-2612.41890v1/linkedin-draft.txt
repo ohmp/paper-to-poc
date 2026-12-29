@@ -1,0 +1,16 @@
+Dual-brain voice systems usually bind speech interfaces tightly to proprietary orchestrators. Chronicle decouples real-time conversational front-brains from asynchronous back-brain workers using a harness-agnostic execution harness.
+
+"Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents" — Yangzhuo Li, Yifu Chen, Shengpeng Ji and collaborators.
+
+Concurrently running front- and back-brains risk three-way state desynchronization, while tightly coupled harnesses block head-to-head model comparison.
+
+Chronicle pairs an agentic user simulator in native sandboxes with a multi-stage post-training pipeline using Predicate Graph process rewards and Sibling Branching.
+
+Reported by the authors (not independently reproduced):
+• The evaluation benchmark WavAgentBench implements 1,007 live sandbox instances spanning 749 single-turn snapshots and 258 end-to-end tasks across domains.
+• Large-scale online reinforcement learning under the live containerized back-brain framework incurred 4–8 containers per group and 25.6 min per sample.
+
+Architect's lens (hypothesis): Architects should test whether a node-free simulated back-brain can replace live container sandboxes during early policy training without degrading live delegation.
+Running online reinforcement learning inside live sandboxes introduces significant container overhead per group along with solver and execution noise.
+
+Paper (arXiv submission: 2026-12-25): https://arxiv.org/abs/2612.41890v1
