@@ -1,0 +1,236 @@
+{
+  "independent": [
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "dense_f1": 0.8,
+          "dense_won": false,
+          "lexical_f1": 0.8
+        }
+      },
+      "id": "tie_f1_scores",
+      "input": {
+        "dense_matches": [
+          "React",
+          "HTML"
+        ],
+        "ground_truth": [
+          "React",
+          "CSS",
+          "HTML"
+        ],
+        "skills": [
+          "React",
+          "CSS",
+          "HTML"
+        ],
+        "text": "Frontend developer skilled in React and CSS."
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "dense_f1": 1.0,
+          "dense_won": true,
+          "lexical_f1": 0.0
+        }
+      },
+      "id": "dense_beats_zero_lexical",
+      "input": {
+        "dense_matches": [
+          "Kubernetes",
+          "Cloud"
+        ],
+        "ground_truth": [
+          "Kubernetes",
+          "Cloud"
+        ],
+        "skills": [
+          "Kubernetes",
+          "Cloud"
+        ],
+        "text": "Focusing on k8s and cloud ops."
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "dense_f1": 0.6667,
+          "dense_won": false,
+          "lexical_f1": 1.0
+        }
+      },
+      "id": "dense_with_duplicates",
+      "input": {
+        "dense_matches": [
+          "SQL",
+          "SQL",
+          "SQL"
+        ],
+        "ground_truth": [
+          "SQL",
+          "Pandas"
+        ],
+        "skills": [
+          "SQL",
+          "Pandas"
+        ],
+        "text": "Data science with SQL and Pandas."
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "err_empty_skill_string",
+      "input": {
+        "dense_matches": [
+          "Docs"
+        ],
+        "ground_truth": [
+          "Docs"
+        ],
+        "skills": [
+          ""
+        ],
+        "text": "Writing documentation."
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "err_wrong_text_type",
+      "input": {
+        "dense_matches": [
+          "Python"
+        ],
+        "ground_truth": [
+          "Python"
+        ],
+        "skills": [
+          "Python"
+        ],
+        "text": 12345
+      }
+    }
+  ],
+  "initial": [
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "dense_f1": 0.8,
+          "dense_won": false,
+          "lexical_f1": 1.0
+        }
+      },
+      "id": "lexical_wins_perfect",
+      "input": {
+        "dense_matches": [
+          "Python",
+          "Docker",
+          "Kubernetes"
+        ],
+        "ground_truth": [
+          "Python",
+          "Docker"
+        ],
+        "skills": [
+          "Python",
+          "Docker",
+          "Go"
+        ],
+        "text": "Expert in Python and Docker development."
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "dense_f1": 1.0,
+          "dense_won": true,
+          "lexical_f1": 0.0
+        }
+      },
+      "id": "dense_wins_synonyms",
+      "input": {
+        "dense_matches": [
+          "PyTorch",
+          "TensorFlow"
+        ],
+        "ground_truth": [
+          "PyTorch",
+          "TensorFlow"
+        ],
+        "skills": [
+          "Python",
+          "PyTorch"
+        ],
+        "text": "Building neural nets with py-torch and tensorflow."
+      }
+    },
+    {
+      "expect": {
+        "kind": "equals",
+        "value": {
+          "dense_f1": 0.0,
+          "dense_won": false,
+          "lexical_f1": 0.0
+        }
+      },
+      "id": "both_zero_f1",
+      "input": {
+        "dense_matches": [
+          "Rust"
+        ],
+        "ground_truth": [
+          "Accounting"
+        ],
+        "skills": [
+          "Rust",
+          "C++"
+        ],
+        "text": "Looking for an accountant."
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "err_empty_ground_truth",
+      "input": {
+        "dense_matches": [
+          "Python"
+        ],
+        "ground_truth": [],
+        "skills": [
+          "Python"
+        ],
+        "text": "Some text"
+      }
+    },
+    {
+      "expect": {
+        "kind": "value_error"
+      },
+      "id": "err_extra_key",
+      "input": {
+        "dense_matches": [
+          "Python"
+        ],
+        "extra": 123,
+        "ground_truth": [
+          "Python"
+        ],
+        "skills": [
+          "Python"
+        ],
+        "text": "Some text"
+      }
+    }
+  ]
+}

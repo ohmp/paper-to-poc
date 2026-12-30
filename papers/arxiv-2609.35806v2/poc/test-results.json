@@ -1,0 +1,9 @@
+{
+  "benchmark_run": false,
+  "independent_passed": 5,
+  "independent_total": 5,
+  "initial_passed": 5,
+  "initial_total": 5,
+  "repeats_per_case": 2,
+  "scope": "synthetic unit only"
+}
