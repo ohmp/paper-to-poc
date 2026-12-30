@@ -1,0 +1,18 @@
+Rather than extracting flat skills, this approach extracts structured skill and responsibility level pairs against the closed SFIA framework.
+
+"From Lexical Baselines to Agentic Retrieval-Augmented Generation: Structured Skill and Responsibility-Level Extraction with the SFIA Framework" — Ranuga Disansa, U. S. Samarasinghe and Lasith Gunawardena.
+
+Most skill extraction tools treat skills as flat labels, ignoring the specific seniority or responsibility level at which a skill is exercised.
+
+Agentic systems query dense and sparse retrievers as discrete tools to explicitly predict responsibility levels alongside skill codes.
+
+Reported by the authors (not independently reproduced):
+• Level selection based purely on similarity is more than twice as inaccurate as strategies that predict the level explicitly.
+• The automated corpus extraction verifier rejected 3 records (0.45%), producing 669 records across all 147 skills.
+
+Architect's lens (hypothesis): Will a single agent with tool access match multi-agent precision while keeping latency low enough for batch profile analysis?
+A multi-agent retriever matcher verifier crew doubles inference latency without yielding any gain in extraction accuracy.
+
+A bounded synthetic unit passed independent tests; this does not verify the paper's benchmark.
+
+Paper (arXiv submission: 2026-09-19): https://arxiv.org/abs/2609.35806v2
