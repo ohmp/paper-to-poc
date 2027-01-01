@@ -1,0 +1,15 @@
+LLM user simulators rarely abandon multiple choice clarifying menus, skewing evaluation toward the agent recommendations.
+
+"Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions" — Zihan Chen, Di Zhu, Zixuan Li and collaborators.
+
+Simulated users exhibit strong assistant bias by selecting the agent first option far more often than real humans do.
+
+Simulators should model menu departure as a grouped prior decision before predicting option selection probabilities.
+
+Reported by the authors (not independently reproduced):
+• Skipping the lowest-ranked quarter of interruptions keeps 91% of developer and 85% of general user alternative answers.
+
+Architect's lens (hypothesis): Filtering low variance clarifying prompts using predicted answer probabilities could cut unnecessary interruptions.
+Prompting models with empirical human departure frequencies still fails to raise off menu actions above four percent.
+
+Paper (arXiv submission: 2026-12-30): https://arxiv.org/abs/2612.49042v1
