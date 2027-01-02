@@ -1,0 +1,15 @@
+Instead of synthesizing video frames, autonomous multimodal agents collaborate to generate explorable 3D worlds with explicit geometry and motion.
+
+"VividWorld: Agentic Generation of Explorable and Dynamic 3D Worlds" — Zhengyuan Lin, Xiaojie Xu, Zhen Li and collaborators.
+
+Video world models synthesize observations directly, making long-term spatiotemporal consistency hard to sustain over prolonged exploration and revisits.
+
+A planner defines a world specification and allocates modeling detail by viewpoint visibility, builders construct assets, and reviewers guide revisions.
+
+Reported by the authors (not independently reproduced):
+• Asset builder revisions allow up to six rounds, halting early if consecutive iterations alter evaluation scores by less than a set threshold.
+
+Architect's lens (hypothesis): Deploying multi-agent generative pipelines with iterative rendering reviews may introduce substantial compute overhead and latency before worlds stabilize.
+Generated worlds struggle with character assets, where faces, hands, hair, and clothing demand significantly finer geometric detail.
+
+Paper (arXiv submission: 2026-12-29): https://arxiv.org/abs/2612.46643v1
